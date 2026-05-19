@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insights — Invisible Excellence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Featured article ──────────────────────────────────────── */
+    .featured {
+      padding: 88px 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--white);
+    }
+
+    .featured__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .featured__meta {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .tag {
+      font-family: 'Hanken Grotesk', sans-serif;
+      font-size: 0.66rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #8a6fab;
+      border: 1px solid var(--border);
+      padding: 5px 14px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .tag:hover { border-color: var(--gold); color: var(--gold); }
+    .tag--gold { border-color: var(--gold); color: var(--gold); }
+
+    .read-time {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .featured h2 {
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      margin-bottom: 20px;
+      line-height: 1.25;
+    }
+
+    .featured__excerpt {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.82;
+      margin-bottom: 32px;
+    }
+
+    .featured__right {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      padding: 52px 44px;
+    }
+
+    .featured__pullquote {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 1.45rem;
+      color: #8a6fab;
+      line-height: 1.45;
+      margin-bottom: 28px;
+    }
+
+    .featured__pullquote::before {
+      content: '\201C';
+      color: var(--gold);
+      font-size: 2rem;
+      line-height: 1;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .featured__article-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── Article grid ──────────────────────────────────────────── */
+    .articles { padding: 100px 0; }
+
+    .articles__header { margin-bottom: 52px; }
+
+    .articles__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .article-card {
+      background: var(--white);
+      padding: 40px 32px;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.22s;
+      cursor: pointer;
+      position: relative;
+    }
+    .article-card:hover { background: #fdfcfa; }
+
+    .article-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .article-card:hover::after { transform: scaleX(1); }
+
+    .article-card__meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .article-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 12px;
+      line-height: 1.35;
+    }
+
+    .article-card__excerpt {
+      font-size: 0.93rem;
+      color: var(--muted);
+      line-height: 1.72;
+      flex: 1;
+      margin-bottom: 22px;
+    }
+
+    .article-card__link {
+      font-family: 'Hanken Grotesk', sans-serif;
+      font-size: 0.74rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #8a6fab;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 2px;
+      align-self: flex-start;
+      transition: color 0.2s;
+    }
+    .article-card__link:hover { color: var(--gold); }
+
+    /* ── Categories filter bar ─────────────────────────────────── */
+    .categories {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .cat-btn {
+      font-family: 'Hanken Grotesk', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .cat-btn:hover,
+    .cat-btn.active {
+      border-color: #8a6fab;
+      color: #8a6fab;
+      background: var(--cream);
+    }
+
+    /* ── Responsive ────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .featured__inner { grid-template-columns: 1fr; gap: 40px; }
+      .articles__grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 580px) {
+      .articles__grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav id="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">Invisible <span>Excellence</span></a>
+      <div class="nav__links">
+        <a href="positioning.html">Philosophy</a>
+        <a href="solutions.html">Solutions</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="insights.html" aria-current="page">Insights</a>
+        <a href="about.html">About</a>
+        <a href="waitlist.html" class="nav__cta">Join Waitlist</a>
+      </div>
+      <div class="nav__burger" aria-label="Open menu" role="button" tabindex="0">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Hero -->
+  <header class="page-hero" aria-label="Page header">
+    <div class="wrap">
+      <div class="page-hero__eyebrow">Perspectives</div>
+      <h1>Insights</h1>
+      <p class="page-hero__sub">On wealth psychology, high-performance, leadership, and the hidden cost of success. Written for the people it describes.</p>
+    </div>
+  </header>
+
+  <!-- Featured Article -->
+  <section class="featured">
+    <div class="wrap">
+      <div class="featured__inner reveal">
+
+        <div class="featured__left">
+          <div class="featured__meta">
+            <span class="tag tag--gold">Wealth Psychology</span>
+            <span class="read-time">8 min read</span>
+          </div>
+          <h2>The Paradox of the Successful Isolate</h2>
+          <p class="featured__excerpt">
+            You are surrounded by people who respect you, depend on you, and watch you carefully.
+            None of them know you. This is not an accident — it is the predictable outcome of
+            a strategy that worked brilliantly until it didn't. The traits that built the success
+            are now the walls of the prison.
+          </p>
+          <p class="featured__excerpt">
+            Ultra-high-performing professionals consistently report one finding that surprises
+            outsiders: the higher they climbed, the lonelier it became. Not from lack of company —
+            from the impossibility of being known. This article examines why, and what it costs.
+          </p>
+          <a href="#" class="btn btn--navy">Read Article</a>
+        </div>
+
+        <div class="featured__right">
+          <div class="featured__pullquote">
+            The higher you climb, the thinner the air — and the fewer people who understand the altitude.
+          </div>
+          <p class="featured__article-sub">
+            The successful isolate is not someone who failed at relationships. They are someone who
+            optimized so completely for performance that connection became a secondary concern —
+            then a foreign language — then an impossibility. The tragedy is that by the time they
+            notice, they have forgotten how to begin.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Article Grid -->
+  <section class="articles">
+    <div class="wrap">
+      <div class="articles__header reveal">
+        <span class="label">All Articles</span>
+        <div class="gold-rule"></div>
+        <h2 class="section-heading">Further reading.</h2>
+      </div>
+
+      <div class="categories reveal">
+        <button class="cat-btn active" onclick="filterCat(this, 'all')">All</button>
+        <button class="cat-btn" onclick="filterCat(this, 'wealth-psychology')">Wealth Psychology</button>
+        <button class="cat-btn" onclick="filterCat(this, 'leadership')">Leadership</button>
+        <button class="cat-btn" onclick="filterCat(this, 'performance')">Performance</button>
+        <button class="cat-btn" onclick="filterCat(this, 'identity')">Identity</button>
+        <button class="cat-btn" onclick="filterCat(this, 'relationships')">Relationships</button>
+      </div>
+
+      <div class="articles__grid" id="articlesGrid">
+
+        <div class="article-card reveal reveal-d1" data-cat="leadership">
+          <div class="article-card__meta">
+            <span class="tag">Leadership</span>
+            <span class="read-time">5 min</span>
+          </div>
+          <h3>Why High-Performers Resist Asking for Help</h3>
+          <p class="article-card__excerpt">Asking for help is an admission of limitation. For people whose identity is built on the absence of limitation, it is not merely uncomfortable — it is existentially threatening. Here is what that costs, and what it takes to change it.</p>
+          <a href="#" class="article-card__link">Read Article</a>
+        </div>
+
+        <div class="article-card reveal reveal-d2" data-cat="wealth-psychology">
+          <div class="article-card__meta">
+            <span class="tag">Wealth Psychology</span>
+            <span class="read-time">6 min</span>
+          </div>
+          <h3>The Hidden Cost of Invincibility</h3>
+          <p class="article-card__excerpt">The image of invincibility is a remarkable professional asset. It commands rooms, reassures boards, attracts capital, and inspires teams. It also has a shadow — and the higher you climb, the larger that shadow becomes.</p>
+          <a href="#" class="article-card__link">Read Article</a>
+        </div>
+
+        <div class="article-card reveal reveal-d3" data-cat="performance">
+          <div class="article-card__meta">
+            <span class="tag">Performance</span>
+            <span class="read-time">7 min</span>
+          </div>
+          <h3>Ego as Asset: Channeling Drive Without Destruction</h3>
+          <p class="article-card__excerpt">The same ego that fuels exceptional achievement corrodes the relationships that sustain it. This is not a reason to dismantle the ego — it is a reason to understand how it operates and learn to direct it deliberately.</p>
+          <a href="#" class="article-card__link">Read Article</a>
+        </div>
+
+        <div class="article-card reveal reveal-d1" data-cat="wealth-psychology">
+          <div class="article-card__meta">
+            <span class="tag">Wealth Psychology</span>
+            <span class="read-time">5 min</span>
+          </div>
+          <h3>What Conventional Therapy Gets Wrong About Wealth</h3>
+          <p class="article-card__excerpt">Standard therapeutic frameworks were built for a different client. They assume a willingness to be publicly fragile. They underestimate the real-world consequences of perceived weakness at altitude. They do not understand what is actually at stake.</p>
+          <a href="#" class="article-card__link">Read Article</a>
+        </div>
+
+        <div class="article-card reveal reveal-d2" data-cat="identity">
+          <div class="article-card__meta">
+            <span class="tag">Identity</span>
+            <span class="read-time">8 min</span>
+          </div>
+          <h3>The Imposter Beneath the Invincible</h3>
+          <p class="article-card__excerpt">Imposter syndrome at the top looks nothing like the textbook definition. It does not present as timidity or hesitation. It presents as aggression, overwork, impatience, and an unquenchable need to prove. This is the version that does the most damage.</p>
+          <a href="#" class="article-card__link">Read Article</a>
+        </div>
+
+        <div class="article-card reveal reveal-d3" data-cat="performance">
+          <div class="article-card__meta">
+            <span class="tag">Performance</span>
+            <span class="read-time">6 min</span>
+          </div>
+          <h3>When Success Becomes the Problem</h3>
+          <p class="article-card__excerpt">There is a point in any high-performer's trajectory where the strategies that produced the success begin to produce diminishing returns — not in the business, but in the life surrounding it. Recognizing that inflection point is the beginning of everything.</p>
+          <a href="#" class="article-card__link">Read Article</a>
+        </div>
+
+        <div class="article-card reveal reveal-d1" data-cat="relationships">
+          <div class="article-card__meta">
+            <span class="tag">Relationships</span>
+            <span class="read-time">6 min</span>
+          </div>
+          <h3>Marriage at the Top: Why Proximity Is Not Closeness</h3>
+          <p class="article-card__excerpt">High-performing couples often share a home, a family, and a calendar — but not an emotional reality. The gap between physical proximity and genuine connection is one of the most common and most painful discoveries at the top of the success ladder.</p>
+          <a href="#" class="article-card__link">Read Article</a>
+        </div>
+
+        <div class="article-card reveal reveal-d2" data-cat="leadership">
+          <div class="article-card__meta">
+            <span class="tag">Leadership</span>
+            <span class="read-time">5 min</span>
+          </div>
+          <h3>The Authority Trap: Why People Comply But Don't Follow</h3>
+          <p class="article-card__excerpt">Authority is given. Influence is earned. Many senior leaders confuse the two — and discover the difference only when they need genuine commitment from a team and find only performative compliance. The distinction is learnable. It takes work.</p>
+          <a href="#" class="article-card__link">Read Article</a>
+        </div>
+
+        <div class="article-card reveal reveal-d3" data-cat="identity">
+          <div class="article-card__meta">
+            <span class="tag">Identity</span>
+            <span class="read-time">7 min</span>
+          </div>
+          <h3>Who Are You When the Numbers Stop?</h3>
+          <p class="article-card__excerpt">The question sounds abstract until it isn't. A business sale, a forced transition, an unexpected health event — any one of these removes the external frame around which an entire identity has been constructed. What is left is the question few prepared for.</p>
+          <a href="#" class="article-card__link">Read Article</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-strip reveal">
+    <h2>These patterns are addressable. Privately.</h2>
+    <p>If any of this describes your situation, the waitlist is the first step — one private conversation to determine whether we can help.</p>
+    <div class="cta-strip__actions">
+      <a href="waitlist.html" class="btn btn--navy">Join Waitlist</a>
+      <a href="positioning.html" class="btn btn--outline">Our Philosophy</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer id="footer" aria-label="Footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo">Invisible Excellence</div>
+          <p class="footer__desc">Confidential coaching for ultra-high-performing professionals navigating the unique psychological demands of exceptional success.</p>
+          <div class="footer__tagline">Transform in Secret. Lead Visibly.</div>
+        </div>
+        <div>
+          <div class="footer__col-label">Pages</div>
+          <ul class="footer__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="positioning.html">Philosophy</a></li>
+            <li><a href="solutions.html">Solutions</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="insights.html">Insights</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="waitlist.html">Join Waitlist</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-label">Recent Articles</div>
+          <ul class="footer__links">
+            <li><a href="#">The Paradox of the Successful Isolate</a></li>
+            <li><a href="#">Why High-Performers Resist Asking for Help</a></li>
+            <li><a href="#">The Hidden Cost of Invincibility</a></li>
+            <li><a href="#">Ego as Asset</a></li>
+            <li><a href="#">The Imposter Beneath the Invincible</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-label">Contact</div>
+          <div class="footer__contact-label">Encrypted Email</div>
+          <div class="footer__contact-val">ProtonMail (on request)</div>
+          <div class="footer__contact-label">Encrypted Call</div>
+          <div class="footer__contact-val">Signal (on request)</div>
+          <div class="footer__contact-label">Secure Message</div>
+          <div class="footer__contact-val">Wire (on request)</div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span class="footer__copy">&copy; 2025 Invisible Excellence. All rights reserved.</span>
+        <div class="footer__legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Confidentiality Terms</a>
+          <a href="#">Terms of Engagement</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    function filterCat(btn, cat) {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.article-card').forEach(card => {
+        if (cat === 'all' || card.dataset.cat === cat) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

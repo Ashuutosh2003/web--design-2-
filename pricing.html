@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing — Invisible Excellence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Pricing philosophy ────────────────────────────────────── */
+    .pricing-note {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pricing-note__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: start;
+    }
+
+    .pricing-note__left h2 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); }
+
+    .pricing-note__right p {
+      font-size: 1.02rem;
+      color: var(--muted);
+      line-height: 1.82;
+      margin-bottom: 14px;
+    }
+    .pricing-note__right p:last-child { margin-bottom: 0; }
+
+    /* ── Tiers ─────────────────────────────────────────────────── */
+    .tiers { padding: 100px 0; background: var(--white); }
+
+    .tiers__row-1 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-bottom: 1px;
+    }
+
+    .tiers__row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-top: none;
+    }
+
+    .tier {
+      background: var(--white);
+      padding: 52px 40px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.22s;
+    }
+    .tier:hover { background: #fdfcfa; }
+
+    /* Featured tier */
+    .tier--featured {
+      background: var(--navy);
+      outline: 2px solid var(--gold);
+      outline-offset: -2px;
+      z-index: 1;
+    }
+    .tier--featured:hover { background: var(--navy); }
+    .tier--featured h3  { color: #8a6fab; }
+    .tier--featured .tier__price { color: var(--gold); }
+    .tier--featured .tier__period { color: rgba(204,183,230,0.5); }
+    .tier--featured .tier__divider { background: rgba(171,193,248,0.18); }
+    .tier--featured .tier__feature { color: rgba(204,183,230,0.68); }
+    .tier--featured .tier__feature::before { color: var(--gold); }
+
+    .tier__badge {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: #8a6fab;
+      font-family: 'Hanken Grotesk', sans-serif;
+      font-size: 0.66rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 5px 18px;
+      white-space: nowrap;
+    }
+
+    .tier__label {
+      font-family: 'Hanken Grotesk', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .tier h3 { font-size: 1.08rem; margin-bottom: 22px; }
+
+    .tier__price {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #8a6fab;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .tier__period {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .tier__divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 24px;
+    }
+
+    .tier__features {
+      flex: 1;
+      margin-bottom: 32px;
+    }
+
+    .tier__feature {
+      font-size: 0.9rem;
+      color: var(--muted);
+      padding: 7px 0 7px 18px;
+      position: relative;
+      line-height: 1.45;
+    }
+
+    .tier__feature::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-size: 0.72rem;
+    }
+
+    .tier__cta { margin-top: auto; }
+    .tier__cta .btn { display: block; text-align: center; }
+
+    /* ── Revenue projection ────────────────────────────────────── */
+    .projection { padding: 96px 0; border-top: 1px solid var(--border); }
+
+    .projection__header { margin-bottom: 52px; }
+
+    .projection__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .scenario {
+      background: var(--white);
+      padding: 48px 40px;
+    }
+
+    .scenario__label {
+      font-family: 'Hanken Grotesk', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .scenario h3 { font-size: 1.18rem; margin-bottom: 24px; }
+
+    .scenario__line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .scenario__line:last-of-type { border-bottom: none; }
+
+    .scenario__line span:last-child {
+      font-family: 'EB Garamond', serif;
+      color: #8a6fab;
+    }
+
+    .scenario__total {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 2px solid var(--navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .scenario__total-label {
+      font-family: 'Hanken Grotesk', sans-serif;
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #8a6fab;
+    }
+
+    .scenario__total-num {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #8a6fab;
+    }
+
+    /* ── Responsive ────────────────────────────────────────────── */
+    @media (max-width: 960px) {
+      .pricing-note__inner { grid-template-columns: 1fr; gap: 32px; }
+      .tiers__row-1 { grid-template-columns: 1fr; }
+      .tiers__row-2 { grid-template-columns: 1fr; }
+      .projection__grid { grid-template-columns: 1fr; }
+      .tier--featured { outline: none; border-top: 3px solid var(--gold); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav id="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">Invisible <span>Excellence</span></a>
+      <div class="nav__links">
+        <a href="positioning.html">Philosophy</a>
+        <a href="solutions.html">Solutions</a>
+        <a href="pricing.html" aria-current="page">Pricing</a>
+        <a href="insights.html">Insights</a>
+        <a href="about.html">About</a>
+        <a href="waitlist.html" class="nav__cta">Join Waitlist</a>
+      </div>
+      <div class="nav__burger" aria-label="Open menu" role="button" tabindex="0">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Hero -->
+  <header class="page-hero" aria-label="Page header">
+    <div class="wrap">
+      <div class="page-hero__eyebrow">Investment</div>
+      <h1>Five Tiers<br/>of Engagement</h1>
+      <p class="page-hero__sub">Pricing reflects the depth of the work and the level of access. There is no negotiation. There are no promotional rates.</p>
+    </div>
+  </header>
+
+  <!-- Philosophy note -->
+  <section class="pricing-note">
+    <div class="wrap">
+      <div class="pricing-note__inner reveal">
+        <div class="pricing-note__left">
+          <span class="label">Pricing Philosophy</span>
+          <div class="gold-rule"></div>
+          <h2>The investment signals the commitment required on both sides.</h2>
+        </div>
+        <div class="pricing-note__right">
+          <p>Premium positioning enables premium pricing. Your investment does 50% of the work by signaling the seriousness of the engagement — to you as much as to us.</p>
+          <p>High fees mean you won't disengage. You'll protect what you've invested. You'll refer others to justify your own decision. The pricing is designed to attract the client profile it's designed for — and to quietly discourage everyone else.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tiers -->
+  <section class="tiers">
+    <div class="wrap">
+      <div class="reveal" style="margin-bottom:56px;">
+        <span class="label">Engagement Tiers</span>
+        <div class="gold-rule"></div>
+        <h2 class="section-heading">Choose the level that matches the depth of work required.</h2>
+      </div>
+
+      <!-- Row 1: Tiers 1, 2 (featured), 3 -->
+      <div class="tiers__row-1">
+
+        <div class="tier reveal reveal-d1">
+          <div class="tier__label">Tier One</div>
+          <h3>Single Solution Focus</h3>
+          <div class="tier__price">$2,000–$3,000</div>
+          <div class="tier__period">One-time engagement</div>
+          <div class="tier__divider"></div>
+          <ul class="tier__features">
+            <li class="tier__feature">Initial diagnostic session</li>
+            <li class="tier__feature">2–3 focused sessions</li>
+            <li class="tier__feature">One solution domain</li>
+            <li class="tier__feature">Basic accountability</li>
+            <li class="tier__feature">3–4 week engagement</li>
+          </ul>
+          <div class="tier__cta">
+            <a href="waitlist.html" class="btn btn--outline">Join Waitlist</a>
+          </div>
+        </div>
+
+        <div class="tier tier--featured reveal reveal-d2">
+          <div class="tier__badge">Most Requested</div>
+          <div class="tier__label">Tier Two</div>
+          <h3>Core Transformation</h3>
+          <div class="tier__price">$6,000–$8,000</div>
+          <div class="tier__period">Per month &nbsp;·&nbsp; 3–6 months typical</div>
+          <div class="tier__divider"></div>
+          <ul class="tier__features">
+            <li class="tier__feature">4 sessions per month</li>
+            <li class="tier__feature">2–3 solutions combined</li>
+            <li class="tier__feature">90-day roadmap</li>
+            <li class="tier__feature">Email support included</li>
+            <li class="tier__feature">$18K–$48K annual investment</li>
+          </ul>
+          <div class="tier__cta">
+            <a href="waitlist.html" class="btn btn--gold">Join Waitlist</a>
+          </div>
+        </div>
+
+        <div class="tier reveal reveal-d3">
+          <div class="tier__label">Tier Three</div>
+          <h3>Intensive Acceleration</h3>
+          <div class="tier__price">$12,000–$15,000</div>
+          <div class="tier__period">Per month &nbsp;·&nbsp; 6–12 months typical</div>
+          <div class="tier__divider"></div>
+          <ul class="tier__features">
+            <li class="tier__feature">Everything in Tier Two</li>
+            <li class="tier__feature">24/7 encrypted access</li>
+            <li class="tier__feature">Priority crisis management</li>
+            <li class="tier__feature">Monthly strategy review</li>
+            <li class="tier__feature">Add-on solutions included</li>
+          </ul>
+          <div class="tier__cta">
+            <a href="waitlist.html" class="btn btn--outline">Join Waitlist</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Row 2: Tiers 4 & 5 -->
+      <div class="tiers__row-2">
+
+        <div class="tier reveal reveal-d1">
+          <div class="tier__label">Tier Four</div>
+          <h3>Premium Executive</h3>
+          <div class="tier__price">$20,000–$30,000</div>
+          <div class="tier__period">Per month &nbsp;·&nbsp; 12+ months</div>
+          <div class="tier__divider"></div>
+          <ul class="tier__features">
+            <li class="tier__feature">All previous tiers included</li>
+            <li class="tier__feature">Shadow coaching 1 day/month</li>
+            <li class="tier__feature">Emergency retainer access</li>
+            <li class="tier__feature">Mentor facilitation support</li>
+            <li class="tier__feature">All 6 add-on services available</li>
+            <li class="tier__feature">$240K–$360K annual investment</li>
+          </ul>
+          <div class="tier__cta">
+            <a href="waitlist.html" class="btn btn--outline">Join Waitlist</a>
+          </div>
+        </div>
+
+        <div class="tier reveal reveal-d2">
+          <div class="tier__label">Tier Five</div>
+          <h3>Complete Life Transformation</h3>
+          <div class="tier__price">$50,000+</div>
+          <div class="tier__period">Project basis</div>
+          <div class="tier__divider"></div>
+          <ul class="tier__features">
+            <li class="tier__feature">3-day executive retreat</li>
+            <li class="tier__feature">Full-day shadow coaching</li>
+            <li class="tier__feature">Legacy &amp; life planning</li>
+            <li class="tier__feature">Transition support</li>
+            <li class="tier__feature">30–60 days post-support</li>
+            <li class="tier__feature">Complete restructuring</li>
+          </ul>
+          <div class="tier__cta">
+            <a href="waitlist.html" class="btn btn--outline">Join Waitlist</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Revenue Projection -->
+  <section class="projection">
+    <div class="wrap">
+      <div class="projection__header reveal">
+        <span class="label">Revenue Model</span>
+        <div class="gold-rule"></div>
+        <h2 class="section-heading">What a full practice looks like.</h2>
+        <p class="section-sub">With 10–15 clients across tiers, the practice generates $1.5M–$2.5M annually at 70–80% net margins.</p>
+      </div>
+
+      <div class="projection__grid">
+
+        <div class="scenario reveal reveal-d1">
+          <div class="scenario__label">Conservative Scenario</div>
+          <h3>10 Active Clients</h3>
+          <div class="scenario__line"><span>1 Tier 1 client</span><span>$30,000/yr</span></div>
+          <div class="scenario__line"><span>3 Tier 2 clients</span><span>$216,000/yr</span></div>
+          <div class="scenario__line"><span>4 Tier 3 clients</span><span>$600,000/yr</span></div>
+          <div class="scenario__line"><span>2 Tier 4 clients</span><span>$600,000/yr</span></div>
+          <div class="scenario__line"><span>1 Tier 5 project</span><span>$75,000</span></div>
+          <div class="scenario__total">
+            <span class="scenario__total-label">Annual Revenue</span>
+            <span class="scenario__total-num">$1.52M</span>
+          </div>
+        </div>
+
+        <div class="scenario reveal reveal-d2">
+          <div class="scenario__label">Growth Scenario</div>
+          <h3>15 Active Clients</h3>
+          <div class="scenario__line"><span>1 Tier 1 client</span><span>$30,000/yr</span></div>
+          <div class="scenario__line"><span>4 Tier 2 clients</span><span>$288,000/yr</span></div>
+          <div class="scenario__line"><span>5 Tier 3 clients</span><span>$750,000/yr</span></div>
+          <div class="scenario__line"><span>4 Tier 4 clients</span><span>$1,200,000/yr</span></div>
+          <div class="scenario__line"><span>1 Tier 5 project</span><span>$75,000</span></div>
+          <div class="scenario__total">
+            <span class="scenario__total-label">Annual Revenue</span>
+            <span class="scenario__total-num">$2.34M</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-strip reveal">
+    <h2>The waitlist is the only pathway in.</h2>
+    <p>When capacity opens, we review the waitlist and reach out to assess fit. No sales process — just a private conversation.</p>
+    <div class="cta-strip__actions">
+      <a href="waitlist.html" class="btn btn--navy">Join Waitlist</a>
+      <a href="solutions.html" class="btn btn--outline">View Solutions</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer id="footer" aria-label="Footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo">Invisible Excellence</div>
+          <p class="footer__desc">Confidential coaching for ultra-high-performing professionals navigating the unique psychological demands of exceptional success.</p>
+          <div class="footer__tagline">Transform in Secret. Lead Visibly.</div>
+        </div>
+        <div>
+          <div class="footer__col-label">Pages</div>
+          <ul class="footer__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="positioning.html">Philosophy</a></li>
+            <li><a href="solutions.html">Solutions</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="waitlist.html">Join Waitlist</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-label">Tiers</div>
+          <ul class="footer__links">
+            <li><a href="pricing.html">Tier 1 — Single Solution</a></li>
+            <li><a href="pricing.html">Tier 2 — Core Transformation</a></li>
+            <li><a href="pricing.html">Tier 3 — Intensive</a></li>
+            <li><a href="pricing.html">Tier 4 — Premium Executive</a></li>
+            <li><a href="pricing.html">Tier 5 — Complete</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-label">Contact</div>
+          <div class="footer__contact-label">Encrypted Email</div>
+          <div class="footer__contact-val">ProtonMail (on request)</div>
+          <div class="footer__contact-label">Encrypted Call</div>
+          <div class="footer__contact-val">Signal (on request)</div>
+          <div class="footer__contact-label">Secure Message</div>
+          <div class="footer__contact-val">Wire (on request)</div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span class="footer__copy">&copy; 2025 Invisible Excellence. All rights reserved.</span>
+        <div class="footer__legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Confidentiality Terms</a>
+          <a href="#">Terms of Engagement</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

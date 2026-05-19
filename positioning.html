@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Philosophy — Invisible Excellence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Pillars (detailed) ────────────────────────────────────── */
+    .pillars-detail { padding: 100px 0; background: var(--white); }
+
+    .pillars-detail__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 56px;
+    }
+
+    .pillar-d {
+      background: var(--white);
+      padding: 52px 40px 52px;
+      position: relative;
+    }
+
+    .pillar-d__accent {
+      width: 2px;
+      height: 36px;
+      background: var(--gold);
+      margin-bottom: 28px;
+    }
+
+    .pillar-d__num {
+      font-family: 'EB Garamond', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .pillar-d h3 { font-size: 1.2rem; margin-bottom: 16px; }
+
+    .pillar-d p {
+      font-size: 0.98rem;
+      color: var(--muted);
+      line-height: 1.78;
+      margin-bottom: 12px;
+    }
+    .pillar-d p:last-child { margin-bottom: 0; }
+
+    /* ── Wealth Psychology article ─────────────────────────────── */
+    .article { padding: 100px 0; }
+
+    .article__layout {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 72px;
+      align-items: start;
+    }
+
+    .article__body h2 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      margin-bottom: 28px;
+    }
+
+    .article__lead {
+      font-size: 1.2rem;
+      color: var(--muted);
+      font-style: italic;
+      line-height: 1.82;
+      margin-bottom: 44px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .article__section { margin-bottom: 44px; }
+
+    .article__section h3 {
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+    }
+
+    .article__section p {
+      font-size: 1.02rem;
+      color: var(--muted);
+      line-height: 1.82;
+      margin-bottom: 14px;
+    }
+    .article__section p:last-child { margin-bottom: 0; }
+
+    .pullquote {
+      border-left: 2px solid var(--gold);
+      padding: 16px 24px;
+      margin: 36px 0;
+    }
+
+    .pullquote p {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 1.12rem;
+      color: #8a6fab;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* ── Sidebar ───────────────────────────────────────────────── */
+    .article__sidebar { position: sticky; top: 88px; }
+
+    .stat-box {
+      background: var(--navy);
+      padding: 36px 30px;
+      margin-bottom: 2px;
+    }
+
+    .stat {
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid rgba(171,193,248,0.12);
+    }
+    .stat:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+
+    .stat__num {
+      font-family: 'EB Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat__label {
+      font-size: 0.86rem;
+      color: rgba(204,183,230,0.55);
+      line-height: 1.6;
+    }
+
+    .journey-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 32px 28px;
+      margin-bottom: 2px;
+    }
+
+    .journey-box h4 {
+      font-size: 1rem;
+      margin-bottom: 22px;
+    }
+
+    .journey-step {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 20px;
+      align-items: flex-start;
+    }
+    .journey-step:last-child { margin-bottom: 0; }
+
+    .journey-step__dot {
+      width: 26px; height: 26px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-family: 'EB Garamond', serif;
+      font-size: 0.68rem;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    .journey-step strong {
+      display: block;
+      font-family: 'EB Garamond', serif;
+      font-size: 0.9rem;
+      color: #8a6fab;
+      margin-bottom: 3px;
+    }
+
+    .journey-step span {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .sidebar-cta {
+      background: var(--navy);
+      padding: 32px 28px;
+      text-align: center;
+    }
+
+    .sidebar-cta p {
+      font-size: 0.9rem;
+      color: rgba(204,183,230,0.6);
+      margin-bottom: 20px;
+      line-height: 1.65;
+    }
+
+    .sidebar-cta .btn { width: 100%; text-align: center; }
+
+    /* ── Confidentiality ───────────────────────────────────────── */
+    .conf { padding: 100px 0; }
+
+    .conf__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+      margin-top: 56px;
+    }
+
+    .conf__card {
+      background: rgba(255,255,255,0.03);
+      padding: 52px 44px;
+      transition: background 0.25s;
+    }
+    .conf__card:hover { background: rgba(255,255,255,0.06); }
+
+    .conf__icon {
+      font-size: 1.4rem;
+      color: var(--gold);
+      margin-bottom: 22px;
+      opacity: 0.7;
+    }
+
+    .conf__card h3 { color: #8a6fab; font-size: 1.18rem; margin-bottom: 14px; }
+
+    .conf__card p {
+      font-size: 0.98rem;
+      color: rgba(204,183,230,0.58);
+      line-height: 1.78;
+    }
+
+    /* ── Responsive ────────────────────────────────────────────── */
+    @media (max-width: 960px) {
+      .article__layout { grid-template-columns: 1fr; }
+      .article__sidebar { position: static; }
+      .pillars-detail__grid { grid-template-columns: 1fr; }
+      .conf__grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav id="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">Invisible <span>Excellence</span></a>
+      <div class="nav__links">
+        <a href="positioning.html" aria-current="page">Philosophy</a>
+        <a href="solutions.html">Solutions</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="insights.html">Insights</a>
+        <a href="about.html">About</a>
+        <a href="waitlist.html" class="nav__cta">Join Waitlist</a>
+      </div>
+      <div class="nav__burger" aria-label="Open menu" role="button" tabindex="0">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Hero -->
+  <header class="page-hero" aria-label="Page header">
+    <div class="wrap">
+      <div class="page-hero__eyebrow">Our Approach</div>
+      <h1>Philosophy &amp;<br/>Positioning</h1>
+      <p class="page-hero__sub">Three principles. One non-negotiable guarantee. A framework built for people who have everything to lose.</p>
+    </div>
+  </header>
+
+  <!-- Pillars — Detailed -->
+  <section class="pillars-detail">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="label">The Three Principles</span>
+        <div class="gold-rule"></div>
+        <h2 class="section-heading">What makes confidential transformation possible.</h2>
+      </div>
+
+      <div class="pillars-detail__grid">
+        <div class="pillar-d reveal reveal-d1">
+          <div class="pillar-d__accent"></div>
+          <div class="pillar-d__num">Principle 01</div>
+          <h3>Confidentiality as Guarantee</h3>
+          <p>This is not a side policy — it is the architecture of everything we build. No calendar entries revealing appointments. No email trails. No platform presence. Communication conducted through encrypted channels exclusively.</p>
+          <p>Session notes are not stored digitally. Agreements are arranged privately. You are never referenced anonymously, never used as an example, never mentioned even in aggregate. Your existence as a client is unknown to anyone but you.</p>
+        </div>
+
+        <div class="pillar-d reveal reveal-d2">
+          <div class="pillar-d__accent"></div>
+          <div class="pillar-d__num">Principle 02</div>
+          <h3>Methodology over Motivation</h3>
+          <p>Your brain is trained to produce results against resistance. It responds to frameworks, systems, and measurable outcomes. It does not respond to open-ended emotional exploration without structure or timeline.</p>
+          <p>We work with what is actually true about you. Every engagement begins with a diagnostic — not what you think the problem is, but what the patterns actually indicate. Then we build a framework specific to your situation, your language, your strengths.</p>
+        </div>
+
+        <div class="pillar-d reveal reveal-d3">
+          <div class="pillar-d__accent"></div>
+          <div class="pillar-d__num">Principle 03</div>
+          <h3>Selective Exclusivity</h3>
+          <p>We work with 10–15 clients at any time. This is not a volume practice. There is no application that guarantees an engagement. You are considered, assessed, and invited — or you are not.</p>
+          <p>This selectivity is not theater. It is the only way we can deliver what we promise. Fewer clients means each engagement receives the full attention it requires.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wealth Psychology -->
+  <section class="article">
+    <div class="wrap">
+      <div class="article__layout">
+
+        <div class="article__body reveal">
+          <span class="label">Wealth Psychology</span>
+          <div class="gold-rule"></div>
+          <h2>The Hidden Struggle Beneath Exceptional Success</h2>
+          <p class="article__lead">You achieved everything that was supposed to bring fulfillment. Something didn't translate. This is not a personal failing — it is a predictable consequence of the path that produces exceptional performers.</p>
+
+          <div class="article__section">
+            <h3>The Contradiction Nobody Talks About</h3>
+            <p>The ultra-high-performing professional exists in a contradiction that becomes more acute with each level of success. The very traits that drove achievement — relentless drive, competitive intensity, unwillingness to accept limitation — become, at a certain altitude, the primary source of damage.</p>
+            <p>You built your identity around what you produce. The problem is not that this strategy failed. The problem is that it worked — until the returns stopped compounding inward. More achievement produces diminishing internal returns.</p>
+            <div class="pullquote">
+              <p>"You're exceptional. But something isn't working. The answer is not to work harder at what already isn't working."</p>
+            </div>
+          </div>
+
+          <div class="article__section">
+            <h3>Why Conventional Therapy Doesn't Work</h3>
+            <p>Traditional therapeutic approaches were not designed for your profile. They assume a willingness to be seen as struggling — an assumption that fails when your professional world cannot know you're in difficulty without it costing you something real.</p>
+            <p>Therapy assumes you can slow down and be fragile. You cannot. We work with what is actually true about you, not what the model assumes should be true.</p>
+          </div>
+
+          <div class="article__section">
+            <h3>Money, Success &amp; The Mental Health Reality</h3>
+            <p>Research consistently shows that above a certain income threshold, additional wealth produces no meaningful increase in day-to-day emotional wellbeing. What it does produce is a more complex psychological environment: more to lose, more scrutiny, more isolation, more pressure to perform invincibility.</p>
+            <p>High-net-worth individuals are dramatically underserved because standard mental health frameworks do not account for their specific context — the image requirements, the isolation, the imposter syndrome beneath the confident exterior.</p>
+          </div>
+
+          <div class="article__section">
+            <h3>What Changes in Coaching</h3>
+            <p>The engagement begins with a diagnostic. Not what you think the problem is — what the patterns actually indicate. We build a framework specific to your situation, your language, your strengths, and your specific failure modes.</p>
+            <p>There is no generic program. There is no process you'd find embarrassing to describe if you had to explain how you spent the time. Everything is built around what is actually true about you, delivered in an environment where the answer to "how are things going?" is never a question you have to manage.</p>
+          </div>
+        </div>
+
+        <aside class="article__sidebar">
+          <div class="stat-box reveal">
+            <div class="stat">
+              <div class="stat__num">76%</div>
+              <div class="stat__label">of ultra-high-net-worth individuals report significant isolation despite extensive professional networks</div>
+            </div>
+            <div class="stat">
+              <div class="stat__num">3×</div>
+              <div class="stat__label">higher incidence of imposter syndrome among top-performing executives versus general population</div>
+            </div>
+            <div class="stat">
+              <div class="stat__num">68%</div>
+              <div class="stat__label">of senior leaders say they have no safe space to discuss the real pressures they face</div>
+            </div>
+          </div>
+
+          <div class="journey-box reveal">
+            <h4>Typical Client Journey</h4>
+            <div class="journey-step">
+              <div class="journey-step__dot">1</div>
+              <div>
+                <strong>Month 1</strong>
+                <span>Diagnostic complete. Root patterns identified. Clarity on the actual problem, not the presented one.</span>
+              </div>
+            </div>
+            <div class="journey-step">
+              <div class="journey-step__dot">3</div>
+              <div>
+                <strong>Month 3</strong>
+                <span>Frameworks operational. Measurable improvement in the primary domain. Relationships beginning to shift.</span>
+              </div>
+            </div>
+            <div class="journey-step">
+              <div class="journey-step__dot">6</div>
+              <div>
+                <strong>Month 6</strong>
+                <span>Transformation visible to others. No one knows why. Performance sustained. Significant internal shift.</span>
+              </div>
+            </div>
+            <div class="journey-step">
+              <div class="journey-step__dot">12</div>
+              <div>
+                <strong>Month 12</strong>
+                <span>Identity no longer contingent on the next result. A life that functions as well privately as it appears publicly.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sidebar-cta reveal">
+            <span class="label">Limited Availability</span>
+            <p>We currently have capacity for one additional client. Waitlist is the only pathway to an engagement.</p>
+            <a href="waitlist.html" class="btn btn--gold">Join Waitlist</a>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Confidentiality -->
+  <section class="conf section--dark">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="label">The Guarantee</span>
+        <div class="gold-rule"></div>
+        <h2 class="section-heading">Absolute confidentiality is not a promise.<br/>It is the product.</h2>
+        <p class="section-sub">Every system we build exists to ensure your transformation remains completely invisible to anyone outside this engagement.</p>
+      </div>
+
+      <div class="conf__grid">
+        <div class="conf__card reveal reveal-d1">
+          <div class="conf__icon">◈</div>
+          <h3>No Digital Footprint</h3>
+          <p>No calendar entries revealing appointments. No email trails. No platform presence. Communication conducted through encrypted channels exclusively — Signal, Wire, ProtonMail. Nothing that can be found, subpoenaed, or discovered.</p>
+        </div>
+        <div class="conf__card reveal reveal-d2">
+          <div class="conf__icon">◇</div>
+          <h3>No Case Studies. Ever.</h3>
+          <p>You are never referenced anonymously. Never used as an example. Never mentioned even in aggregate statistics. Your existence as a client is unknown to anyone but you. This is not policy — it is our foundational commitment.</p>
+        </div>
+        <div class="conf__card reveal reveal-d3">
+          <div class="conf__icon">▣</div>
+          <h3>No Paper Trail</h3>
+          <p>Session notes are not stored digitally. Agreements are arranged privately. Nothing that could surface in a discovery process, an audit, or an investigation. Your name appears nowhere beyond the minimum necessary.</p>
+        </div>
+        <div class="conf__card reveal reveal-d4">
+          <div class="conf__icon">◉</div>
+          <h3>Structured for Your Reality</h3>
+          <p>We understand you live under scrutiny — financial, reputational, personal. Every operational decision we make accounts for the specific risks in your world, not a generic policy designed for someone with less to protect.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-strip reveal">
+    <h2>Ready to begin?</h2>
+    <p>One private conversation. No commitment. No records of the conversation itself.</p>
+    <div class="cta-strip__actions">
+      <a href="waitlist.html" class="btn btn--navy">Join Waitlist</a>
+      <a href="solutions.html" class="btn btn--outline">View Solutions</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer id="footer" aria-label="Footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo">Invisible Excellence</div>
+          <p class="footer__desc">Confidential coaching for ultra-high-performing professionals navigating the unique psychological demands of exceptional success.</p>
+          <div class="footer__tagline">Transform in Secret. Lead Visibly.</div>
+        </div>
+        <div>
+          <div class="footer__col-label">Pages</div>
+          <ul class="footer__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="positioning.html">Philosophy</a></li>
+            <li><a href="solutions.html">Solutions</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="waitlist.html">Join Waitlist</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-label">Philosophy</div>
+          <ul class="footer__links">
+            <li><a href="positioning.html">Confidentiality</a></li>
+            <li><a href="positioning.html">Methodology</a></li>
+            <li><a href="positioning.html">Exclusivity</a></li>
+            <li><a href="positioning.html">Wealth Psychology</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-label">Contact</div>
+          <div class="footer__contact-label">Encrypted Email</div>
+          <div class="footer__contact-val">ProtonMail (on request)</div>
+          <div class="footer__contact-label">Encrypted Call</div>
+          <div class="footer__contact-val">Signal (on request)</div>
+          <div class="footer__contact-label">Secure Message</div>
+          <div class="footer__contact-val">Wire (on request)</div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span class="footer__copy">&copy; 2025 Invisible Excellence. All rights reserved.</span>
+        <div class="footer__legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Confidentiality Terms</a>
+          <a href="#">Terms of Engagement</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

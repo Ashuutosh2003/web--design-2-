@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join Waitlist — Invisible Excellence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Waitlist layout ───────────────────────────────────────── */
+    .wl {
+      padding: 100px 0 112px;
+    }
+
+    .wl__inner {
+      display: grid;
+      grid-template-columns: 1fr 480px;
+      gap: 80px;
+      align-items: start;
+    }
+
+    /* ── Copy side ─────────────────────────────────────────────── */
+    .wl__copy h2 {
+      font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+      margin-bottom: 20px;
+    }
+
+    .wl__copy > p {
+      font-size: 1.08rem;
+      color: var(--muted);
+      line-height: 1.82;
+      margin-bottom: 16px;
+    }
+
+    .wl__copy > p:last-of-type { margin-bottom: 40px; }
+
+    /* Guarantees */
+    .guarantees { border-top: 1px solid var(--border); padding-top: 36px; }
+
+    .guarantees__title {
+      font-family: 'Hanken Grotesk', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .guarantee {
+      display: flex;
+      gap: 18px;
+      margin-bottom: 22px;
+      align-items: flex-start;
+    }
+    .guarantee:last-child { margin-bottom: 0; }
+
+    .guarantee__dot {
+      width: 20px; height: 20px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 3px;
+    }
+    .guarantee__dot::after {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .guarantee p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* Channels */
+    .channels {
+      margin-top: 44px;
+      padding-top: 36px;
+      border-top: 1px solid var(--border);
+    }
+
+    .channels__title {
+      font-family: 'Hanken Grotesk', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .channel {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    .channel:last-child { border-bottom: none; }
+
+    .channel__name { color: #8a6fab; }
+    .channel__val  { color: var(--muted); font-size: 0.86rem; }
+
+    /* ── Form side ─────────────────────────────────────────────── */
+    .wl__form-wrap {
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 52px 44px;
+      position: sticky;
+      top: 88px;
+    }
+
+    .form-wrap__title {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.45rem;
+      color: #8a6fab;
+      margin-bottom: 6px;
+    }
+
+    .form-wrap__sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 36px;
+      line-height: 1.6;
+    }
+
+    /* Fields */
+    .field { margin-bottom: 22px; }
+
+    .field label {
+      display: block;
+      font-family: 'Hanken Grotesk', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #8a6fab;
+      margin-bottom: 8px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid rgba(36,3,17,0.16);
+      background: var(--cream);
+      font-family: 'Hanken Grotesk', sans-serif;
+      font-size: 1rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: #8a6fab;
+      background: var(--white);
+    }
+
+    .field input.error { border-color: #c0392b; }
+
+    .field textarea {
+      height: 88px;
+      resize: none;
+      line-height: 1.6;
+    }
+
+    .field--optional label::after {
+      content: ' (optional)';
+      font-size: 0.62rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: none;
+    }
+
+    .form-submit {
+      width: 100%;
+      margin-top: 4px;
+      padding: 15px;
+      font-size: 0.78rem;
+    }
+
+    .form-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-top: 16px;
+    }
+
+    /* Success state */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 24px 0;
+    }
+
+    .form-success__icon {
+      width: 52px; height: 52px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      color: var(--gold);
+      font-size: 1.4rem;
+    }
+
+    .form-success h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .form-success p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── Responsive ────────────────────────────────────────────── */
+    @media (max-width: 960px) {
+      .wl__inner { grid-template-columns: 1fr; gap: 52px; }
+      .wl__form-wrap { position: static; }
+    }
+
+    @media (max-width: 560px) {
+      .wl__form-wrap { padding: 36px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav id="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">Invisible <span>Excellence</span></a>
+      <div class="nav__links">
+        <a href="positioning.html">Philosophy</a>
+        <a href="solutions.html">Solutions</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="insights.html">Insights</a>
+        <a href="about.html">About</a>
+        <a href="waitlist.html" class="nav__cta" aria-current="page">Join Waitlist</a>
+      </div>
+      <div class="nav__burger" aria-label="Open menu" role="button" tabindex="0">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Hero -->
+  <header class="page-hero" aria-label="Page header">
+    <div class="wrap">
+      <div class="page-hero__eyebrow">Exclusive Access</div>
+      <h1>Join the Waitlist</h1>
+      <p class="page-hero__sub">Limited availability. Reviewed personally. Responded to privately — when capacity opens.</p>
+    </div>
+  </header>
+
+  <!-- Waitlist -->
+  <section class="wl">
+    <div class="wrap">
+      <div class="wl__inner">
+
+        <!-- Copy -->
+        <div class="wl__copy reveal">
+          <span class="label">How It Works</span>
+          <div class="gold-rule"></div>
+          <h2>One private conversation determines whether we can help.</h2>
+          <p>We maintain a waitlist of qualified candidates. When capacity opens, we review the list and reach out privately to begin an assessment conversation. There is no pitch. There is no sales process.</p>
+          <p>If we can help you, we will outline exactly what the engagement would address and what it would cost. If we cannot, we will tell you directly. Either way, you know where you stand — and the conversation itself leaves no record.</p>
+
+          <div class="guarantees">
+            <div class="guarantees__title">What this form guarantees</div>
+
+            <div class="guarantee">
+              <div class="guarantee__dot" aria-hidden="true"></div>
+              <p>Your contact information is stored on encrypted infrastructure and never shared with any third party under any circumstances — including our own marketing channels.</p>
+            </div>
+
+            <div class="guarantee">
+              <div class="guarantee__dot" aria-hidden="true"></div>
+              <p>No automated marketing sequences. No newsletters. A single, private outreach when we have capacity to begin a conversation about your situation.</p>
+            </div>
+
+            <div class="guarantee">
+              <div class="guarantee__dot" aria-hidden="true"></div>
+              <p>Waitlist position does not guarantee an engagement — it initiates a private conversation to assess whether one is appropriate for your situation.</p>
+            </div>
+
+            <div class="guarantee">
+              <div class="guarantee__dot" aria-hidden="true"></div>
+              <p>You can remove yourself from the waitlist at any time by contacting us directly via any of the encrypted channels listed below.</p>
+            </div>
+          </div>
+
+          <div class="channels">
+            <div class="channels__title">Prefer to reach out directly?</div>
+            <div class="channel">
+              <span class="channel__name">ProtonMail</span>
+              <span class="channel__val">Encrypted email — on request</span>
+            </div>
+            <div class="channel">
+              <span class="channel__name">Signal</span>
+              <span class="channel__val">Encrypted call &amp; message — on request</span>
+            </div>
+            <div class="channel">
+              <span class="channel__name">Wire</span>
+              <span class="channel__val">Secure message — on request</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="wl__form-wrap reveal">
+          <h2 class="form-wrap__title">Request Waitlist Position</h2>
+          <p class="form-wrap__sub">Reviewed personally. All information handled with absolute discretion.</p>
+
+          <form id="waitlistForm" novalidate>
+
+            <div class="field">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" required />
+            </div>
+
+            <div class="field">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="Preferred contact email" autocomplete="email" required />
+            </div>
+
+            <div class="field field--optional">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="For encrypted call setup if preferred" autocomplete="tel" />
+            </div>
+
+            <div class="field field--optional">
+              <label for="context">What are you navigating?</label>
+              <textarea id="context" name="context" placeholder="A brief description of the situation — shared only with us, stored securely."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--gold form-submit">Join Waitlist</button>
+
+          </form>
+
+          <div class="form-success" id="formSuccess">
+            <div class="form-success__icon" aria-hidden="true">✓</div>
+            <h3>You're on the Waitlist</h3>
+            <p>We've received your submission. We review the waitlist manually and will be in touch privately when we have capacity to begin the assessment conversation.</p>
+          </div>
+
+          <p class="form-note">Transmitted securely. Not used for marketing. Not shared with third parties. For maximum privacy, contact us directly via Signal or ProtonMail instead.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer" aria-label="Footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo">Invisible Excellence</div>
+          <p class="footer__desc">Confidential coaching for ultra-high-performing professionals navigating the unique psychological demands of exceptional success.</p>
+          <div class="footer__tagline">Transform in Secret. Lead Visibly.</div>
+        </div>
+        <div>
+          <div class="footer__col-label">Pages</div>
+          <ul class="footer__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="positioning.html">Philosophy</a></li>
+            <li><a href="solutions.html">Solutions</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-label">Philosophy</div>
+          <ul class="footer__links">
+            <li><a href="positioning.html">Confidentiality</a></li>
+            <li><a href="positioning.html">Methodology</a></li>
+            <li><a href="positioning.html">Wealth Psychology</a></li>
+            <li><a href="solutions.html">All Solutions</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-label">Contact</div>
+          <div class="footer__contact-label">Encrypted Email</div>
+          <div class="footer__contact-val">ProtonMail (on request)</div>
+          <div class="footer__contact-label">Encrypted Call</div>
+          <div class="footer__contact-val">Signal (on request)</div>
+          <div class="footer__contact-label">Secure Message</div>
+          <div class="footer__contact-val">Wire (on request)</div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span class="footer__copy">&copy; 2025 Invisible Excellence. All rights reserved.</span>
+        <div class="footer__legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Confidentiality Terms</a>
+          <a href="#">Terms of Engagement</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Form submit
+    const form    = document.getElementById('waitlistForm');
+    const success = document.getElementById('formSuccess');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name  = document.getElementById('name');
+      const email = document.getElementById('email');
+      let valid = true;
+
+      [name, email].forEach(el => {
+        el.classList.remove('error');
+        if (!el.value.trim()) { el.classList.add('error'); valid = false; }
+      });
+
+      if (!valid) return;
+
+      // In production: POST to your email service endpoint
+      form.style.display = 'none';
+      success.style.display = 'block';
+    });
+
+    ['name', 'email'].forEach(id => {
+      document.getElementById(id).addEventListener('input', function() {
+        this.classList.remove('error');
+      });
+    });
+  </script>
+</body>
+</html>

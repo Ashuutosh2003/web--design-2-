@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Invisible Excellence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Manifesto / opening ───────────────────────────────────── */
+    .manifesto {
+      padding: 100px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .manifesto__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .manifesto__left h2 {
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      line-height: 1.28;
+    }
+
+    .manifesto__left .gold-rule { margin-top: 24px; }
+
+    .manifesto__right p {
+      font-size: 1.06rem;
+      color: var(--muted);
+      line-height: 1.84;
+      margin-bottom: 18px;
+    }
+    .manifesto__right p:last-child { margin-bottom: 0; }
+
+    .manifesto__right strong {
+      color: #8a6fab;
+      font-weight: 600;
+    }
+
+    /* ── Story ─────────────────────────────────────────────────── */
+    .story {
+      padding: 100px 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .story__inner {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .story__sidebar {
+      position: sticky;
+      top: 88px;
+    }
+
+    .story__sidebar h2 {
+      font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+      margin-bottom: 20px;
+    }
+
+    .story__sidebar .label { margin-bottom: 10px; }
+
+    .story__body p {
+      font-size: 1.06rem;
+      color: var(--muted);
+      line-height: 1.84;
+      margin-bottom: 22px;
+    }
+    .story__body p:last-child { margin-bottom: 0; }
+
+    .story__body strong { color: #8a6fab; font-weight: 600; }
+
+    .story__pullquote {
+      border-left: 2px solid var(--gold);
+      padding: 18px 24px;
+      margin: 36px 0;
+    }
+
+    .story__pullquote p {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: #8a6fab;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* ── Credentials / numbers ─────────────────────────────────── */
+    .credentials {
+      padding: 88px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cred-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 52px;
+    }
+
+    .cred-item {
+      background: var(--white);
+      padding: 44px 32px;
+      text-align: center;
+    }
+
+    .cred-item__num {
+      font-family: 'EB Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #8a6fab;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .cred-item__num span { color: var(--gold); }
+
+    .cred-item__label {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* ── Approach / values ─────────────────────────────────────── */
+    .values { padding: 100px 0; background: var(--white); }
+
+    .values__grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 52px;
+    }
+
+    .value-item {
+      background: var(--white);
+      padding: 52px 44px;
+      position: relative;
+      transition: background 0.22s;
+    }
+    .value-item:hover { background: #fdfcfa; }
+
+    .value-item::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s ease;
+    }
+    .value-item:hover::before { transform: scaleX(1); }
+
+    .value-item__num {
+      font-family: 'EB Garamond', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .value-item h3 { font-size: 1.2rem; margin-bottom: 14px; }
+
+    .value-item p {
+      font-size: 0.98rem;
+      color: var(--muted);
+      line-height: 1.78;
+    }
+
+    /* ── What we won't do ──────────────────────────────────────── */
+    .wont { padding: 100px 0; }
+
+    .wont__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .wont__col h3 {
+      font-size: 1.1rem;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .wont__list { list-style: none; }
+
+    .wont__list li {
+      font-size: 0.98rem;
+      color: var(--muted);
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      padding-left: 20px;
+      position: relative;
+      line-height: 1.55;
+    }
+
+    .wont__list li::before {
+      position: absolute;
+      left: 0;
+      font-size: 0.75rem;
+    }
+
+    .wont__list--no li::before  { content: '✕'; color: #c0392b; }
+    .wont__list--yes li::before { content: '—'; color: var(--gold); }
+
+    /* ── Responsive ────────────────────────────────────────────── */
+    @media (max-width: 960px) {
+      .manifesto__inner { grid-template-columns: 1fr; gap: 40px; }
+      .story__inner     { grid-template-columns: 1fr; gap: 40px; }
+      .story__sidebar   { position: static; }
+      .cred-grid        { grid-template-columns: 1fr 1fr; }
+      .values__grid     { grid-template-columns: 1fr; }
+      .wont__inner      { grid-template-columns: 1fr; gap: 48px; }
+    }
+
+    @media (max-width: 560px) {
+      .cred-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav id="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">Invisible <span>Excellence</span></a>
+      <div class="nav__links">
+        <a href="positioning.html">Philosophy</a>
+        <a href="solutions.html">Solutions</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="insights.html">Insights</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="waitlist.html" class="nav__cta">Join Waitlist</a>
+      </div>
+      <div class="nav__burger" aria-label="Open menu" role="button" tabindex="0">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Hero -->
+  <header class="page-hero" aria-label="Page header">
+    <div class="wrap">
+      <div class="page-hero__eyebrow">The Practice</div>
+      <h1>Get to Know Us</h1>
+      <p class="page-hero__sub">A private practice built for the people who cannot afford to be seen seeking help — and who need it most.</p>
+    </div>
+  </header>
+
+  <!-- Manifesto -->
+  <section class="manifesto">
+    <div class="wrap">
+      <div class="manifesto__inner reveal">
+        <div class="manifesto__left">
+          <span class="label">Why We Exist</span>
+          <h2>Some people cannot get help through conventional channels. We built the channel they needed.</h2>
+          <div class="gold-rule"></div>
+        </div>
+        <div class="manifesto__right">
+          <p>
+            The ultra-high-performing professional is among the most psychologically underserved populations in the world.
+            Not because the resources don't exist — but because the act of accessing them carries a cost that most cannot afford.
+          </p>
+          <p>
+            When your income, your team, your board, your family, and your reputation all depend on the perception of
+            invincibility, <strong>asking for help is not merely uncomfortable — it is existentially threatening.</strong>
+            So most don't ask. They manage. They compensate. They find functional ways to carry what is breaking them.
+          </p>
+          <p>
+            This practice was built around a single conviction: that transformation does not require public vulnerability.
+            That you can do the real work — the difficult, necessary, life-changing work — and no one ever needs to know.
+            Your change is visible. The process is not.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section class="story">
+    <div class="wrap">
+      <div class="story__inner">
+
+        <div class="story__sidebar reveal">
+          <span class="label">Our Story</span>
+          <div class="gold-rule"></div>
+          <h2>Built from two decades in rooms that most coaches never enter.</h2>
+        </div>
+
+        <div class="story__body reveal">
+          <p>
+            This practice grew out of work that began long before it had a name. For over twenty years, we worked inside
+            the rooms where the actual decisions happen — boardrooms, family offices, private equity firms, founder
+            transitions, public crises, private collapses. We were not coaches then. We were advisors, strategists,
+            and in some cases, the person someone called at 11pm when the thing they couldn't tell anyone had to go somewhere.
+          </p>
+          <p>
+            What we kept encountering was the same pattern: exceptional people, carrying significant private burdens,
+            with no appropriate place to put them. They had advisors for their capital. Attorneys for their exposure.
+            Accountants for their structure. <strong>Nothing for the person at the center of all of it.</strong>
+          </p>
+
+          <div class="story__pullquote">
+            <p>The most capable people in the room are often the loneliest — and the least served by the systems built to help.</p>
+          </div>
+
+          <p>
+            We trained formally in clinical psychology and executive coaching, and spent years studying specifically the
+            intersection of wealth, power, and psychological wellbeing — a field with surprisingly little dedicated
+            literature and even less dedicated practice. What we found was a consistent gap: frameworks that worked for
+            general populations consistently failed at the extremes of success.
+          </p>
+          <p>
+            So we built something for the extremes. A practice structured entirely around confidentiality, designed
+            specifically for the profile that conventional coaching cannot serve, and built on a methodology that respects
+            the intelligence and the worldview of people who have already proven they are exceptional.
+          </p>
+          <p>
+            We work with very few people. We turn away more than we accept. Every engagement is built from scratch.
+            And we never — under any circumstances — discuss our clients or our work. This is not a policy. It is the
+            foundation that makes everything else possible.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Credentials -->
+  <section class="credentials">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="label">The Practice in Numbers</span>
+        <div class="gold-rule"></div>
+        <h2 class="section-heading">Depth over breadth. Always.</h2>
+      </div>
+      <div class="cred-grid">
+        <div class="cred-item reveal reveal-d1">
+          <div class="cred-item__num">20<span>+</span></div>
+          <div class="cred-item__label">Years working with senior leaders at the highest levels</div>
+        </div>
+        <div class="cred-item reveal reveal-d2">
+          <div class="cred-item__num">10<span>–15</span></div>
+          <div class="cred-item__label">Clients at any one time — maximum. Not a goal. A ceiling.</div>
+        </div>
+        <div class="cred-item reveal reveal-d3">
+          <div class="cred-item__num">0</div>
+          <div class="cred-item__label">Case studies, testimonials, or public references. Ever.</div>
+        </div>
+        <div class="cred-item reveal reveal-d4">
+          <div class="cred-item__num">100<span>%</span></div>
+          <div class="cred-item__label">Of new clients arrive through private referral — not advertising</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="values">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="label">What We Believe</span>
+        <div class="gold-rule"></div>
+        <h2 class="section-heading">Four convictions that govern everything we do.</h2>
+      </div>
+
+      <div class="values__grid">
+
+        <div class="value-item reveal reveal-d1">
+          <div class="value-item__num">Belief 01</div>
+          <h3>Transformation Does Not Require Public Vulnerability</h3>
+          <p>The narrative that real change requires radical openness was built for a population that can afford it. You cannot. We built a framework that delivers genuine transformation entirely in private — because we believe the work is the same regardless of who knows you're doing it.</p>
+        </div>
+
+        <div class="value-item reveal reveal-d2">
+          <div class="value-item__num">Belief 02</div>
+          <h3>Methodology Serves You Better Than Motivation</h3>
+          <p>Inspiration fades. Systems persist. We do not believe in cheerleading, breakthrough moments, or the kind of emotional processing that dissolves in the car on the way home. We believe in frameworks, diagnostics, and repeatable processes — things that continue working after the session ends.</p>
+        </div>
+
+        <div class="value-item reveal reveal-d3">
+          <div class="value-item__num">Belief 03</div>
+          <h3>Fewer, Better Clients Produce Better Results</h3>
+          <p>Every practice faces pressure to scale. We deliberately resist it. Fewer clients means each engagement receives real attention — not a managed process. The quality of what we deliver is directly dependent on the number of people we deliver it to. We choose quality.</p>
+        </div>
+
+        <div class="value-item reveal reveal-d4">
+          <div class="value-item__num">Belief 04</div>
+          <h3>Confidentiality Is Not a Feature — It Is the Foundation</h3>
+          <p>Remove confidentiality from this practice and you remove the possibility of genuine work. The people we serve cannot be vulnerable in spaces that are not completely secure. We build security into every system, every communication, every agreement. It is not an add-on. It is the structure.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- What We Won't Do -->
+  <section class="wont">
+    <div class="wrap">
+      <div class="reveal" style="margin-bottom:52px;">
+        <span class="label">Our Commitments</span>
+        <div class="gold-rule"></div>
+        <h2 class="section-heading">What you can — and cannot — expect from us.</h2>
+        <p class="section-sub">Knowing what a practice will not do is as important as knowing what it will. These are non-negotiable.</p>
+      </div>
+
+      <div class="wont__inner reveal">
+
+        <div class="wont__col">
+          <h3>What we will never do</h3>
+          <ul class="wont__list wont__list--no">
+            <li>Reference you as a client — anonymously or otherwise</li>
+            <li>Use your situation as a case study or teaching example</li>
+            <li>Store session content digitally without your explicit direction</li>
+            <li>Connect you to other clients without your knowledge and consent</li>
+            <li>Discuss outcomes, engagement length, or results publicly</li>
+            <li>Accept referrals who could compromise your confidentiality</li>
+            <li>Negotiate our fees — the pricing reflects the commitment required</li>
+            <li>Continue an engagement that is not producing results</li>
+          </ul>
+        </div>
+
+        <div class="wont__col">
+          <h3>What you can count on</h3>
+          <ul class="wont__list wont__list--yes">
+            <li>Absolute confidentiality, built into every system we use</li>
+            <li>A diagnostic process that identifies the actual problem, not the presented one</li>
+            <li>A methodology built specifically for your situation — not adapted from a template</li>
+            <li>Direct, honest communication — including when we cannot help</li>
+            <li>Encrypted communication through every channel we use</li>
+            <li>A practice that turns away more clients than it accepts</li>
+            <li>Measurable outcomes defined before the engagement begins</li>
+            <li>A relationship that ends when the work is done — not when the invoice runs out</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-strip reveal">
+    <h2>If this is the practice you have been looking for, the waitlist is the first step.</h2>
+    <p>One private conversation. No commitment. No record of the conversation itself.</p>
+    <div class="cta-strip__actions">
+      <a href="waitlist.html" class="btn btn--navy">Join Waitlist</a>
+      <a href="solutions.html" class="btn btn--outline">View Solutions</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer id="footer" aria-label="Footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo">Invisible Excellence</div>
+          <p class="footer__desc">Confidential coaching for ultra-high-performing professionals navigating the unique psychological demands of exceptional success.</p>
+          <div class="footer__tagline">Transform in Secret. Lead Visibly.</div>
+        </div>
+        <div>
+          <div class="footer__col-label">Pages</div>
+          <ul class="footer__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="positioning.html">Philosophy</a></li>
+            <li><a href="solutions.html">Solutions</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="insights.html">Insights</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="waitlist.html">Join Waitlist</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-label">About</div>
+          <ul class="footer__links">
+            <li><a href="about.html">Our Story</a></li>
+            <li><a href="about.html">What We Believe</a></li>
+            <li><a href="about.html">What We Won't Do</a></li>
+            <li><a href="positioning.html">Philosophy</a></li>
+            <li><a href="positioning.html">Confidentiality</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-label">Contact</div>
+          <div class="footer__contact-label">Encrypted Email</div>
+          <div class="footer__contact-val">ProtonMail (on request)</div>
+          <div class="footer__contact-label">Encrypted Call</div>
+          <div class="footer__contact-val">Signal (on request)</div>
+          <div class="footer__contact-label">Secure Message</div>
+          <div class="footer__contact-val">Wire (on request)</div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span class="footer__copy">&copy; 2025 Invisible Excellence. All rights reserved.</span>
+        <div class="footer__legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Confidentiality Terms</a>
+          <a href="#">Terms of Engagement</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

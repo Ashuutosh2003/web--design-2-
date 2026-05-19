@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solutions — Invisible Excellence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Category ──────────────────────────────────────────────── */
+    .category { padding: 80px 0; border-bottom: 1px solid var(--border); }
+    .category:last-of-type { border-bottom: none; }
+
+    .category--alt { background: var(--white); }
+
+    .category__header { margin-bottom: 44px; }
+
+    .category__header h2 { font-size: 1.5rem; margin-bottom: 8px; }
+
+    .category__sub {
+      font-size: 0.98rem;
+      color: var(--muted);
+      max-width: 500px;
+    }
+
+    /* ── Solution cards ────────────────────────────────────────── */
+    .sol-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .sol-card {
+      background: var(--white);
+      padding: 36px 30px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.22s;
+    }
+    .sol-card:hover { background: #fdfcfa; }
+
+    .sol-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--navy), var(--gold));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .sol-card:hover::after { transform: scaleX(1); }
+
+    .sol-card__num {
+      font-family: 'Hanken Grotesk', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .sol-card h3 { font-size: 1.08rem; margin-bottom: 10px; }
+
+    .sol-card__desc {
+      font-size: 0.94rem;
+      color: var(--muted);
+      line-height: 1.72;
+      flex: 1;
+      margin-bottom: 18px;
+    }
+
+    .sol-card__price {
+      font-family: 'Hanken Grotesk', sans-serif;
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #8a6fab;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Alt grid (dark bg for add-ons) ───────────────────────── */
+    .sol-grid--dark {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.06);
+    }
+
+    .sol-card--dark {
+      background: rgba(255,255,255,0.03);
+      padding: 36px 30px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.22s;
+    }
+    .sol-card--dark:hover { background: rgba(255,255,255,0.06); }
+
+    .sol-card--dark .sol-card__num { color: var(--gold); }
+    .sol-card--dark h3 { color: #8a6fab; font-size: 1.08rem; margin-bottom: 10px; }
+    .sol-card--dark .sol-card__desc { color: rgba(204,183,230,0.55); }
+    .sol-card--dark .sol-card__price {
+      color: rgba(138,111,171,0.8);
+      border-color: rgba(255,255,255,0.08);
+    }
+
+    /* ── Category background alternation ──────────────────────── */
+    .category:nth-child(even) { background: var(--white); }
+
+    /* ── Responsive ────────────────────────────────────────────── */
+    @media (max-width: 860px) {
+      .sol-grid,
+      .sol-grid--dark { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .sol-grid,
+      .sol-grid--dark { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav id="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">Invisible <span>Excellence</span></a>
+      <div class="nav__links">
+        <a href="positioning.html">Philosophy</a>
+        <a href="solutions.html" aria-current="page">Solutions</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="insights.html">Insights</a>
+        <a href="about.html">About</a>
+        <a href="waitlist.html" class="nav__cta">Join Waitlist</a>
+      </div>
+      <div class="nav__burger" aria-label="Open menu" role="button" tabindex="0">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Hero -->
+  <header class="page-hero" aria-label="Page header">
+    <div class="wrap">
+      <div class="page-hero__eyebrow">What We Address</div>
+      <h1>Solutions</h1>
+      <p class="page-hero__sub">Twenty-one domains of work, each constructed from scratch for your specific situation — never adapted from a template.</p>
+    </div>
+  </header>
+
+  <!-- Category 1: Core -->
+  <section class="category">
+    <div class="wrap">
+      <div class="category__header reveal">
+        <span class="label">Core Solutions</span>
+        <div class="gold-rule"></div>
+        <h2>The five foundational engagements.</h2>
+        <p class="category__sub">These address the immediate, visible pain points while allowing clients to maintain their image.</p>
+      </div>
+
+      <div class="sol-grid">
+
+        <div class="sol-card reveal reveal-d1">
+          <div class="sol-card__num">Solution 01</div>
+          <h3>Reset Sessions</h3>
+          <p class="sol-card__desc">High-intensity breakthrough sessions for acute crises — after a major failure, before a critical decision, or when burnout reaches collapse threshold. Deep diagnostic work, root pattern identification, immediate action plan.</p>
+          <div class="sol-card__price">From $3,000 &nbsp;·&nbsp; 6-session package</div>
+        </div>
+
+        <div class="sol-card reveal reveal-d2">
+          <div class="sol-card__num">Solution 02</div>
+          <h3>Relationship Repair</h3>
+          <p class="sol-card__desc">Structured methodology to restore damaged professional and personal relationships without requiring public admission that anything went wrong. Marriage, team dynamics, board relationships, family fractures.</p>
+          <div class="sol-card__price">$4,000–$10,000 &nbsp;·&nbsp; 8-week program</div>
+        </div>
+
+        <div class="sol-card reveal reveal-d3">
+          <div class="sol-card__num">Solution 03</div>
+          <h3>Performance Booster</h3>
+          <p class="sol-card__desc">Systematic acceleration in key areas without working harder. For leaders who've hit capacity and need measurable results. Diagnostic, leverage identification, framework development, implementation support.</p>
+          <div class="sol-card__price">$3,500–$6,000 &nbsp;·&nbsp; 90-day sprint</div>
+        </div>
+
+        <div class="sol-card reveal reveal-d1">
+          <div class="sol-card__num">Solution 04</div>
+          <h3>Secrecy &amp; Confidentiality</h3>
+          <p class="sol-card__desc">The foundational guarantee built into every engagement. No digital footprint, no paper trail, no case studies, no references. For many clients this is not a feature — it is the only reason they can engage at all.</p>
+          <div class="sol-card__price">Premium — built into all pricing</div>
+        </div>
+
+        <div class="sol-card reveal reveal-d2">
+          <div class="sol-card__num">Solution 05</div>
+          <h3>Exclusively Personalized Coaching</h3>
+          <p class="sol-card__desc">Completely bespoke methodology designed specifically for you — not adapted from a template. Built from your situation, using your language, respecting your worldview, leveraging your specific strengths and failure modes.</p>
+          <div class="sol-card__price">Justifies 2–3× standard pricing</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Category 2: Identity -->
+  <section class="category">
+    <div class="wrap">
+      <div class="category__header reveal">
+        <span class="label">Identity &amp; Image</span>
+        <div class="gold-rule"></div>
+        <h2>How you are perceived — and why it matters.</h2>
+        <p class="category__sub">Reputation precedes you in every room. These engagements address the gap between how you're seen and how you intend to be seen.</p>
+      </div>
+
+      <div class="sol-grid">
+
+        <div class="sol-card reveal reveal-d1">
+          <div class="sol-card__num">Solution 06</div>
+          <h3>Executive Presence Coaching</h3>
+          <p class="sol-card__desc">Command respect without triggering fear. Body language, communication, reading and influencing high-stakes rooms, building trust while maintaining authority. Speaking with confidence without the arrogance that alienates.</p>
+          <div class="sol-card__price">$3,000–$5,000 &nbsp;·&nbsp; 6-session package</div>
+        </div>
+
+        <div class="sol-card reveal reveal-d2">
+          <div class="sol-card__num">Solution 07</div>
+          <h3>Personal Brand Audit &amp; Repositioning</h3>
+          <p class="sol-card__desc">The gap between how you're perceived externally and how you intend to be perceived — identified, quantified, and closed through a strategic repositioning plan built around your actual strengths.</p>
+          <div class="sol-card__price">$2,000–$3,000 &nbsp;·&nbsp; audit + 3 sessions</div>
+        </div>
+
+        <div class="sol-card reveal reveal-d3">
+          <div class="sol-card__num">Solution 08</div>
+          <h3>Networking &amp; Relationship Building</h3>
+          <p class="sol-card__desc">Authentic networking strategies for people who don't need more contacts — they need genuine relationships. Relationship maintenance systems, rebuilding trust despite history, long-term relationship architecture.</p>
+          <div class="sol-card__price">$2,500/month &nbsp;·&nbsp; ongoing coaching</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Category 3: Inner Work -->
+  <section class="category">
+    <div class="wrap">
+      <div class="category__header reveal">
+        <span class="label">Inner Work &amp; Mastery</span>
+        <div class="gold-rule"></div>
+        <h2>The internal landscape that determines everything else.</h2>
+        <p class="category__sub">The patterns you can't see are the ones doing the most damage. These engagements work below the surface.</p>
+      </div>
+
+      <div class="sol-grid">
+
+        <div class="sol-card reveal reveal-d1">
+          <div class="sol-card__num">Solution 09</div>
+          <h3>Ego Management &amp; Channeling</h3>
+          <p class="sol-card__desc">Your ego built this. Unchecked, it destroys it. We teach you to channel it as a precision instrument — productive rather than corrosive. Strategic humility as a tool. Ego as asset rather than liability.</p>
+          <div class="sol-card__price">$4,000–$6,000 &nbsp;·&nbsp; 8-session package</div>
+        </div>
+
+        <div class="sol-card reveal reveal-d2">
+          <div class="sol-card__num">Solution 10</div>
+          <h3>Imposter Syndrome &amp; Authentic Confidence</h3>
+          <p class="sol-card__desc">The doubt beneath the invincibility. Deep work on the root insecurity driving every compensatory behavior — resolved without becoming public. Distinguishing earned from hollow confidence. Owning what you've actually built.</p>
+          <div class="sol-card__price">$5,000–$8,000 &nbsp;·&nbsp; 10-session intensive</div>
+        </div>
+
+        <div class="sol-card reveal reveal-d3">
+          <div class="sol-card__num">Solution 11</div>
+          <h3>Emotional Intelligence Development</h3>
+          <p class="sol-card__desc">Low empathy is costing you relationships and leadership effectiveness. Framework-based approach to reading emotional cues, understanding others' perspectives, expressing care without appearing weak.</p>
+          <div class="sol-card__price">$3,500 &nbsp;·&nbsp; 6-session module</div>
+        </div>
+
+        <div class="sol-card reveal reveal-d1">
+          <div class="sol-card__num">Solution 12</div>
+          <h3>Resilience &amp; Antifragility</h3>
+          <p class="sol-card__desc">Bounce-back systems for leaders who cannot afford visible recovery time. Reframe failure as data. Build psychological capacity to strengthen under pressure. Fast recovery protocols for when crisis hits.</p>
+          <div class="sol-card__price">$4,000–$6,000 &nbsp;·&nbsp; 8-session package</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Category 4: Power -->
+  <section class="category">
+    <div class="wrap">
+      <div class="category__header reveal">
+        <span class="label">Power &amp; Influence</span>
+        <div class="gold-rule"></div>
+        <h2>Making people want to follow — not just comply.</h2>
+        <p class="category__sub">Authority is granted. Influence is built. These engagements address the gap between the two.</p>
+      </div>
+
+      <div class="sol-grid">
+
+        <div class="sol-card reveal reveal-d1">
+          <div class="sol-card__num">Solution 13</div>
+          <h3>Negotiation Mastery &amp; Deal Psychology</h3>
+          <p class="sol-card__desc">Win high-stakes deals through a framework-based approach that removes the emotion which costs you leverage. Negotiation psychology, power dynamics, reading the room, creating win-win structures that protect your position.</p>
+          <div class="sol-card__price">$5,000–$8,000 &nbsp;·&nbsp; 6-session intensive</div>
+        </div>
+
+        <div class="sol-card reveal reveal-d2">
+          <div class="sol-card__num">Solution 14</div>
+          <h3>Influence &amp; Persuasion Strategy</h3>
+          <p class="sol-card__desc">Make people want to follow, not just comply. Understanding influence psychology, building genuine authority, persuasion frameworks for high-stakes environments, leadership presence that inspires loyalty rather than fear.</p>
+          <div class="sol-card__price">$4,000–$6,000 &nbsp;·&nbsp; 8-week program</div>
+        </div>
+
+        <div class="sol-card reveal reveal-d3">
+          <div class="sol-card__num">Solution 15</div>
+          <h3>Thought Leadership &amp; Strategic Positioning</h3>
+          <p class="sol-card__desc">Build authority in your field without public exposure. Ghostwritten content attributed to you, speaking preparation, media positioning, industry influence — all designed to increase perceived authority without requiring public vulnerability.</p>
+          <div class="sol-card__price">$6,000–$10,000 per project</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Category 5: Decision -->
+  <section class="category">
+    <div class="wrap">
+      <div class="category__header reveal">
+        <span class="label">Decision &amp; Strategy</span>
+        <div class="gold-rule"></div>
+        <h2>Clarity under pressure.</h2>
+        <p class="category__sub">Overload produces poor decisions. Poor decisions produce more problems. These engagements break that cycle.</p>
+      </div>
+
+      <div class="sol-grid">
+
+        <div class="sol-card reveal reveal-d1">
+          <div class="sol-card__num">Solution 16</div>
+          <h3>Decision-Making Under Pressure</h3>
+          <p class="sol-card__desc">Clarity protocols for high-pressure moments. Building frameworks for decisions when the stakes are highest and the information is most incomplete. Pressure management, information processing under stress, cognitive load reduction.</p>
+          <div class="sol-card__price">$3,500 &nbsp;·&nbsp; 5-session module</div>
+        </div>
+
+        <div class="sol-card reveal reveal-d2">
+          <div class="sol-card__num">Solution 17</div>
+          <h3>Crisis Management &amp; Reputation Repair</h3>
+          <p class="sol-card__desc">Emergency protocol for navigating public or private crises with minimal damage. Crisis prevention strategies, rapid response playbooks built before you need them, reputation repair framework, ongoing crisis readiness.</p>
+          <div class="sol-card__price">$8,000–$15,000 retainer + per incident</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Category 6: Life -->
+  <section class="category">
+    <div class="wrap">
+      <div class="category__header reveal">
+        <span class="label">Life Structure &amp; Balance</span>
+        <div class="gold-rule"></div>
+        <h2>The life around the performance.</h2>
+        <p class="category__sub">Success at the top is a full system. These engagements address everything that exists outside the professional frame.</p>
+      </div>
+
+      <div class="sol-grid">
+
+        <div class="sol-card reveal reveal-d1">
+          <div class="sol-card__num">Solution 18</div>
+          <h3>Time Architecture &amp; Schedule Redesign</h3>
+          <p class="sol-card__desc">Reclaim 10–15 hours per week without losing a single metric that matters. A full audit of how you allocate time, identification of waste, priority restructuring, implementation support. Working on the right things, not just more things.</p>
+          <div class="sol-card__price">$4,000–$6,000 &nbsp;·&nbsp; complete audit</div>
+        </div>
+
+        <div class="sol-card reveal reveal-d2">
+          <div class="sol-card__num">Solution 19</div>
+          <h3>Delegation &amp; Leadership Systems</h3>
+          <p class="sol-card__desc">Stop being the bottleneck. Build systems, empower teams, and lead through process rather than personal effort — without losing control of what matters. Process documentation, team empowerment, delegation frameworks.</p>
+          <div class="sol-card__price">$5,000–$8,000 &nbsp;·&nbsp; 10-week program</div>
+        </div>
+
+        <div class="sol-card reveal reveal-d3">
+          <div class="sol-card__num">Solution 20</div>
+          <h3>Family System Restructuring</h3>
+          <p class="sol-card__desc">Rebuild relationships with the people closest to you without dismantling the professional edge that got you here. Family dynamic analysis, communication frameworks, boundary setting, repairing what years of absence have cost.</p>
+          <div class="sol-card__price">$6,000–$10,000 &nbsp;·&nbsp; 12-session package</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Premium Add-Ons -->
+  <section class="section--dark" style="padding: 100px 0;">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="label">Premium Add-Ons</span>
+        <div class="gold-rule"></div>
+        <h2 class="section-heading">Six additional services — available at Tier 3 and above.</h2>
+        <p class="section-sub">These high-intensity formats are incorporated into senior tier engagements or arranged as standalone intensive projects.</p>
+      </div>
+
+      <div class="sol-grid--dark" style="display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.06); margin-top:52px;">
+
+        <div class="sol-card--dark reveal reveal-d1">
+          <div class="sol-card__num">Add-On 01</div>
+          <h3>Accountability Intensive</h3>
+          <p class="sol-card__desc">24/7 access via encrypted messaging, bi-weekly power hours, emergency access protocols. For clients who need ongoing support between formal sessions.</p>
+          <div class="sol-card__price">$3,000–$5,000/month</div>
+        </div>
+
+        <div class="sol-card--dark reveal reveal-d2">
+          <div class="sol-card__num">Add-On 02</div>
+          <h3>Mentor Facilitation</h3>
+          <p class="sol-card__desc">Connection with high-level mentors you couldn't access through conventional channels. Coach the relationship development, structure the introduction, facilitate the ongoing dynamic.</p>
+          <div class="sol-card__price">$8,000–$15,000 &nbsp;·&nbsp; one-time</div>
+        </div>
+
+        <div class="sol-card--dark reveal reveal-d3">
+          <div class="sol-card__num">Add-On 03</div>
+          <h3>Executive Retreat Coaching</h3>
+          <p class="sol-card__desc">Two to three days of full-immersion transformation in complete privacy. Results that typically take six months — compressed, structured, delivered in a controlled environment away from ordinary pressures.</p>
+          <div class="sol-card__price">$15,000–$25,000 per retreat</div>
+        </div>
+
+        <div class="sol-card--dark reveal reveal-d1">
+          <div class="sol-card__num">Add-On 04</div>
+          <h3>Shadow Coaching</h3>
+          <p class="sol-card__desc">We accompany you into real meetings and real situations. Real-time feedback on what others see but will never tell you. The most precise diagnostic and coaching tool available — and the most private.</p>
+          <div class="sol-card__price">$5,000–$10,000 per day</div>
+        </div>
+
+        <div class="sol-card--dark reveal reveal-d2">
+          <div class="sol-card__num">Add-On 05</div>
+          <h3>Legacy &amp; Life Planning</h3>
+          <p class="sol-card__desc">When the goal is no longer the next quarter — it's the next decade. A structured process for designing what success actually means beyond the metrics. What you want your life to look like. What you want to leave behind.</p>
+          <div class="sol-card__price">$8,000–$12,000 &nbsp;·&nbsp; complete process</div>
+        </div>
+
+        <div class="sol-card--dark reveal reveal-d3">
+          <div class="sol-card__num">Add-On 06</div>
+          <h3>Transition Coaching</h3>
+          <p class="sol-card__desc">Navigate major life transitions — career change, business sale, retirement, succession — with a structured framework rather than improvised reaction. The moments between identities are the most dangerous.</p>
+          <div class="sol-card__price">$6,000–$10,000 &nbsp;·&nbsp; 8–12 week program</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-strip reveal">
+    <h2>Every engagement starts with a private conversation.</h2>
+    <p>Join the waitlist. We reach out when capacity opens. No pitch — just an assessment of fit.</p>
+    <div class="cta-strip__actions">
+      <a href="waitlist.html" class="btn btn--navy">Join Waitlist</a>
+      <a href="pricing.html" class="btn btn--outline">View Pricing</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer id="footer" aria-label="Footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo">Invisible Excellence</div>
+          <p class="footer__desc">Confidential coaching for ultra-high-performing professionals navigating the unique psychological demands of exceptional success.</p>
+          <div class="footer__tagline">Transform in Secret. Lead Visibly.</div>
+        </div>
+        <div>
+          <div class="footer__col-label">Pages</div>
+          <ul class="footer__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="positioning.html">Philosophy</a></li>
+            <li><a href="solutions.html">Solutions</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="waitlist.html">Join Waitlist</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-label">Categories</div>
+          <ul class="footer__links">
+            <li><a href="solutions.html">Core Solutions</a></li>
+            <li><a href="solutions.html">Identity &amp; Image</a></li>
+            <li><a href="solutions.html">Inner Work</a></li>
+            <li><a href="solutions.html">Power &amp; Influence</a></li>
+            <li><a href="solutions.html">Life Structure</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-label">Contact</div>
+          <div class="footer__contact-label">Encrypted Email</div>
+          <div class="footer__contact-val">ProtonMail (on request)</div>
+          <div class="footer__contact-label">Encrypted Call</div>
+          <div class="footer__contact-val">Signal (on request)</div>
+          <div class="footer__contact-label">Secure Message</div>
+          <div class="footer__contact-val">Wire (on request)</div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span class="footer__copy">&copy; 2025 Invisible Excellence. All rights reserved.</span>
+        <div class="footer__legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Confidentiality Terms</a>
+          <a href="#">Terms of Engagement</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
